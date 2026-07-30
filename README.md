@@ -11,7 +11,7 @@
   •
   <a href="https://github.com/Obsann">GitHub</a>
   •
-  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a>
+  <a href="https://www.linkedin.com/in/obsan-habtamu/">LinkedIn</a>
 </p>
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3500&pause=1000&color=6366F1&center=true&vCenter=true&width=760&lines=Building+AI-Powered+Applications;Engineering+Scalable+Software;Full-Stack+Web+%26+Mobile+Development;Backend+Architecture+%26+REST+APIs;Always+Learning.+Always+Building." alt="Typing SVG"/>
@@ -295,7 +295,7 @@ https://obsann.github.io/Obsann/
 obsanhabtamu0@gmail.com
 
 **LinkedIn**  
-https://www.linkedin.com/in/YOUR-LINKEDIN
+https://www.linkedin.com/in/obsan-habtamu/
 
 **GitHub**  
 https://github.com/Obsann
