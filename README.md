@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hi, I'm Obsan Habtamu 👋
+# Hi, I'm Obsan Habtamu
 
 ### Software Engineer | AI • Web • Mobile • Enterprise Systems
 
@@ -231,30 +231,6 @@ Personal finance application that helps users manage budgets, expenses, and fina
 
 **Explore more projects:**  
 **https://github.com/Obsann?tab=repositories**
-
----
-
-# 📈 GitHub Analytics
-
-<p align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Obsann&show_icons=true&theme=tokyonight&hide_border=true"/>
-
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Obsann&layout=compact&theme=tokyonight&hide_border=true"/>
-
-</p>
-
-<p align="center">
-
-<img src="https://streak-stats.demolab.com?user=Obsann&theme=tokyonight&hide_border=true"/>
-
-</p>
-
-<p align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Obsann&theme=tokyo-night&hide_border=true"/>
-
-</p>
 
 ---
 
