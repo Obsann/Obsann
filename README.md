@@ -5,13 +5,13 @@
 ### Software Engineer | AI • Web • Mobile • Enterprise Systems
 
 <p>
-  <a href="https://obsann.github.io/Obsann/">🌐 Portfolio</a>
+  <a href="https://obsann.github.io/Obsann/">Portfolio</a>
   •
-  <a href="mailto:obsanhabtamu0@gmail.com">📧 Email</a>
+  <a href="mailto:obsanhabtamu0@gmail.com">Email</a>
   •
-  <a href="https://github.com/Obsann">💻 GitHub</a>
+  <a href="https://github.com/Obsann">GitHub</a>
   •
-  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">💼 LinkedIn</a>
+  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a>
 </p>
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3500&pause=1000&color=6366F1&center=true&vCenter=true&width=760&lines=Building+AI-Powered+Applications;Engineering+Scalable+Software;Full-Stack+Web+%26+Mobile+Development;Backend+Architecture+%26+REST+APIs;Always+Learning.+Always+Building." alt="Typing SVG"/>
@@ -20,7 +20,7 @@
 
 ---
 
-# 👨‍💻 About Me
+# About Me
 
 I build software that solves real-world problems.
 
@@ -30,21 +30,21 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-# 🚀 Current Focus
+# Current Focus
 
-- 🤖 AI-powered applications
-- 🏢 Enterprise software
-- 🌐 Full-stack web applications
-- 📱 Cross-platform mobile development
-- ⚙️ Backend engineering & REST API design
-- ☁️ Cloud, Docker & DevOps
-- 📚 System design & software architecture
+- AI-powered applications
+- Enterprise software
+- Full-stack web applications
+- Cross-platform mobile development
+- Backend engineering & REST API design
+- Cloud, Docker & DevOps
+- System design & software architecture
 
 ---
 
-# 🛠 Tech Stack
+# Tech Stack
 
-## 💻 Languages
+## Languages
 
 > Programming languages I use to build web, backend, desktop, and mobile applications.
 
@@ -58,7 +58,7 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-## 🎨 Frontend
+## Frontend
 
 > Technologies for building responsive, interactive, and modern user interfaces.
 
@@ -72,7 +72,7 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-## 📱 Mobile Development
+## Mobile Development
 
 > Technologies for building native and cross-platform mobile applications.
 
@@ -86,7 +86,7 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-## ⚙️ Backend
+## Backend
 
 > Technologies for developing scalable APIs, business logic, and server-side applications.
 
@@ -100,7 +100,7 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-## 🗄 Databases
+## Databases
 
 > Databases and data technologies used for designing reliable and scalable applications.
 
@@ -114,7 +114,7 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-## ☁️ Cloud & DevOps
+## Cloud & DevOps
 
 > Technologies used for deployment, automation, containerization, and cloud services.
 
@@ -128,7 +128,7 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-## 🧰 Developer Tools
+## Developer Tools
 
 > Essential tools that support development, testing, collaboration, and version control.
 
@@ -142,9 +142,9 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-# ⭐ Featured Projects
+# Featured Projects
 
-## 🏛️ Resident Management System (RMS)
+## Resident Management System (RMS)
 
 Enterprise management platform built to streamline resident registration, administration, and reporting workflows.
 
@@ -154,14 +154,14 @@ Enterprise management platform built to streamline resident registration, admini
 
 **Highlights**
 
-- 🔐 Role-based authentication & authorization
-- 👥 Resident registration and profile management
-- 📊 Administrative dashboards and reports
-- ⚡ Scalable REST API architecture
+- Role-based authentication & authorization
+- Resident registration and profile management
+- Administrative dashboards and reports
+- Scalable REST API architecture
 
 ---
 
-## 🎓 Hamle Student Information System
+## Hamle Student Information System
 
 Modern student information platform designed to simplify academic and administrative operations.
 
@@ -171,14 +171,14 @@ Modern student information platform designed to simplify academic and administra
 
 **Highlights**
 
-- 👨‍🏫 Administrator and teacher portals
-- 📚 Student and academic management
-- 📅 Attendance management
-- 📈 Reporting and analytics
+- Administrator and teacher portals
+- Student and academic management
+- Attendance management
+- Reporting and analytics
 
 ---
 
-## 🔨 Online Auction Platform
+## Online Auction Platform
 
 Full-stack auction marketplace that enables users to create listings, place bids, and manage auctions securely.
 
@@ -188,14 +188,14 @@ Full-stack auction marketplace that enables users to create listings, place bids
 
 **Highlights**
 
-- 💰 Real-time bidding system
-- 🛒 Auction listing management
-- 🔐 Authentication and authorization
-- 📦 Secure transaction workflows
+- Real-time bidding system
+- Auction listing management
+- Authentication and authorization
+- Secure transaction workflows
 
 ---
 
-## 🏥 MedSchedule
+## MedSchedule
 
 Medical duty scheduling platform designed to simplify hospital staff planning and shift management.
 
@@ -205,14 +205,14 @@ Medical duty scheduling platform designed to simplify hospital staff planning an
 
 **Highlights**
 
-- 👨‍⚕️ Staff scheduling
-- 📅 Shift management
-- 🔄 Automated planning workflows
-- 📋 Administrative dashboard
+- Staff scheduling
+- Shift management
+- Automated planning workflows
+- Administrative dashboard
 
 ---
 
-## 💰 BudgetFlow
+## BudgetFlow
 
 Personal finance application that helps users manage budgets, expenses, and financial insights.
 
@@ -222,19 +222,19 @@ Personal finance application that helps users manage budgets, expenses, and fina
 
 **Highlights**
 
-- 📊 Interactive financial dashboard
-- 💵 Budget planning and expense tracking
-- 📈 Financial reports and analytics
-- 🔒 Secure authentication
+- Interactive financial dashboard
+- Budget planning and expense tracking
+- Financial reports and analytics
+- Secure authentication
 
 ---
 
-➡️ **Explore more projects:**  
+**Explore more projects:**  
 **https://github.com/Obsann?tab=repositories**
 
 ---
 
-# 📈 GitHub Analytics
+# GitHub Analytics
 
 <p align="center">
 
@@ -258,7 +258,7 @@ Personal finance application that helps users manage budgets, expenses, and fina
 
 ---
 
-# 📚 Currently Learning
+# Currently Learning
 
 - Advanced System Design
 - Cloud Architecture
@@ -269,59 +269,59 @@ Personal finance application that helps users manage budgets, expenses, and fina
 
 ---
 
-# 🤝 Open to Collaborate
+# Open to Collaborate
 
 I'm always interested in collaborating on projects involving:
 
-- 🤖 Artificial Intelligence
-- 🌐 Full-Stack Web Development
-- 📱 Mobile Applications
-- 🏢 Enterprise Software
-- ⚙️ Backend Engineering
-- 🌍 Open Source
+- Artificial Intelligence
+- Full-Stack Web Development
+- Mobile Applications
+- Enterprise Software
+- Backend Engineering
+- Open Source
 
 ---
 
-# 💡 What You'll Find Here
+# What You'll Find Here
 
 This GitHub is a collection of projects that showcase my journey as a software engineer.
 
 You'll find work involving:
 
-- 🤖 AI-powered applications
-- 🏢 Enterprise systems
-- 🌐 Modern web applications
-- 📱 Mobile applications
-- ⚙️ Backend services
-- 🔒 Authentication & Authorization
-- ☁️ Cloud deployment & DevOps
-- 🗄 Database design
-- 📚 Software architecture
+- AI-powered applications
+- Enterprise systems
+- Modern web applications
+- Mobile applications
+- Backend services
+- Authentication & Authorization
+- Cloud deployment & DevOps
+- Database design
+- Software architecture
 
 Every repository represents an opportunity to learn, solve meaningful problems, and continuously improve my craft.
 
 ---
 
-# 💭 Philosophy
+# Philosophy
 
 > **"Build software that solves real problems, scales with growth, and remains enjoyable to maintain."**
 
 ---
 
-# 🤝 Let's Connect
+# Let's Connect
 
 <div align="center">
 
-🌐 **Portfolio**  
+**Portfolio**  
 https://obsann.github.io/Obsann/
 
-📧 **Email**  
+**Email**  
 obsanhabtamu0@gmail.com
 
-💼 **LinkedIn**  
+**LinkedIn**  
 https://www.linkedin.com/in/YOUR-LINKEDIN
 
-💻 **GitHub**  
+**GitHub**  
 https://github.com/Obsann
 
 </div>
@@ -334,6 +334,6 @@ https://github.com/Obsann
 
 **AI • Web • Mobile • Enterprise Systems**
 
-⭐ Thanks for visiting my profile!
+Thanks for visiting my profile!
 
 </div>
