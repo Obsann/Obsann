@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hi, I'm Obsan Habtamu
+# Hi, I'm Obsan Habtamu 👋
 
 ### Software Engineer | AI • Web • Mobile • Enterprise Systems
 
@@ -20,7 +20,7 @@
 
 ---
 
-# About Me
+# 👨‍💻 About Me
 
 I build software that solves real-world problems.
 
@@ -30,7 +30,7 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-# Current Focus
+# 🚀 Current Focus
 
 - AI-powered applications
 - Enterprise software
@@ -42,7 +42,7 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-# Tech Stack
+# 🛠️ Tech Stack
 
 ## Languages
 
@@ -142,9 +142,9 @@ Whether it's a business platform, an AI-powered application, or a modern web pro
 
 ---
 
-# Featured Projects
+# ⭐ Featured Projects
 
-## Resident Management System (RMS)
+## 🏛️ Resident Management System (RMS)
 
 Enterprise management platform built to streamline resident registration, administration, and reporting workflows.
 
@@ -161,7 +161,7 @@ Enterprise management platform built to streamline resident registration, admini
 
 ---
 
-## Hamle Student Information System
+## 🎓 Hamle Student Information System
 
 Modern student information platform designed to simplify academic and administrative operations.
 
@@ -178,7 +178,7 @@ Modern student information platform designed to simplify academic and administra
 
 ---
 
-## Online Auction Platform
+## 🔨 Online Auction Platform
 
 Full-stack auction marketplace that enables users to create listings, place bids, and manage auctions securely.
 
@@ -195,7 +195,7 @@ Full-stack auction marketplace that enables users to create listings, place bids
 
 ---
 
-## MedSchedule
+## 🏥 MedSchedule
 
 Medical duty scheduling platform designed to simplify hospital staff planning and shift management.
 
@@ -212,7 +212,7 @@ Medical duty scheduling platform designed to simplify hospital staff planning an
 
 ---
 
-## BudgetFlow
+## 💰 BudgetFlow
 
 Personal finance application that helps users manage budgets, expenses, and financial insights.
 
@@ -234,7 +234,7 @@ Personal finance application that helps users manage budgets, expenses, and fina
 
 ---
 
-# GitHub Analytics
+# 📈 GitHub Analytics
 
 <p align="center">
 
@@ -258,7 +258,7 @@ Personal finance application that helps users manage budgets, expenses, and fina
 
 ---
 
-# Currently Learning
+# 📚 Currently Learning
 
 - Advanced System Design
 - Cloud Architecture
@@ -269,7 +269,7 @@ Personal finance application that helps users manage budgets, expenses, and fina
 
 ---
 
-# Open to Collaborate
+# 🤝 Open to Collaborate
 
 I'm always interested in collaborating on projects involving:
 
@@ -282,7 +282,7 @@ I'm always interested in collaborating on projects involving:
 
 ---
 
-# What You'll Find Here
+# 💡 What You'll Find Here
 
 This GitHub is a collection of projects that showcase my journey as a software engineer.
 
@@ -302,13 +302,13 @@ Every repository represents an opportunity to learn, solve meaningful problems, 
 
 ---
 
-# Philosophy
+# 💭 Philosophy
 
 > **"Build software that solves real problems, scales with growth, and remains enjoyable to maintain."**
 
 ---
 
-# Let's Connect
+# 📬 Let's Connect
 
 <div align="center">
 
@@ -334,6 +334,6 @@ https://github.com/Obsann
 
 **AI • Web • Mobile • Enterprise Systems**
 
-Thanks for visiting my profile!
+⭐ Thanks for visiting my profile!
 
 </div>
