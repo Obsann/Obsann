@@ -1,221 +1,181 @@
 <div align="center">
 
-# 👋 Hey, I'm **Obsan Habtamu**
+# Hi, I'm Obsan Habtamu 👋
 
-### `OBSANN / DEV` — Full-Stack Developer & Builder
+### Software Engineer building AI-powered products, enterprise systems, and scalable full-stack applications.
 
-<br>
+<p>
+<a href="https://obsann.github.io/Obsann/">🌐 Portfolio</a>
+&nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="mailto:obsanhabtamu0@gmail.com">📧 Email</a>
+&nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="https://github.com/Obsann">💻 GitHub</a>
+</p>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://obsann.github.io/Obsann/)
-[![Email](https://img.shields.io/badge/Email-obsanhabtamu0@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:obsanhabtamu0@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Obsann-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Obsann)
-
-<br>
-
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=22&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=500&lines=Full-Stack+Developer+%26+Builder;Building+Web+Apps+From+Scratch;Problem+Solver+%E2%9A%A1+Creative+Coder;Open+to+Work+%F0%9F%9F%A2" alt="Typing SVG" />
-
-</div>
-
----
-
-## 🧑‍💻 About Me
-
-I'm a passionate and adaptable **full-stack developer** with hands-on experience building web applications from concept to deployment. I enjoy **problem-solving**, **rapid prototyping**, and turning ideas into polished digital experiences.
-
-Over the past one and half year I've developed and contributed to diverse projects — including budget management apps, auction platforms, Resident management systems, travel and rental management systems, and modern website clones.
-
-```js
-const obsann = {
-    title: "Full-Stack Developer & Builder",
-    location: "Ethiopia 🇪🇹",
-    available: true,
-    languages: ["JavaScript", "TypeScript", "PHP", "Java", "HTML5", "CSS3"],
-    frameworks: ["React", "Node.js", "Express"],
-    databases: ["MongoDB", "MySQL"],
-    tools: ["Git", "GitHub", "npm", "REST APIs", "vercel", "render",],
-    currentFocus: "Building real-world web solutions",
-};
-```
-
----
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-### Languages
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-
-### Frameworks & Libraries
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-
-### Databases & Tools
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=22&duration=3500&pause=1000&color=6366F1&center=true&vCenter=true&width=720&lines=Building+AI-Powered+Products;Engineering+Scalable+Software;Full-Stack+Developer;Always+Learning.+Always+Building." alt="Typing SVG" />
 
 </div>
 
 ---
 
-## ⚡ Core Skills
+# About Me
 
-| # | Skill | Description |
-|---|-------|-------------|
-| 01 | **Frontend Dev** | Building dynamic, responsive interfaces with JavaScript, TypeScript, and React |
-| 02 | **Backend Dev** | PHP, Java & Node.js backend logic — authentication, data management, and API integrations |
-| 03 | **Full-Stack Apps** | End-to-end web solutions from concept to deployment — rapid prototyping to polished product |
-| 04 | **Database & Data** | MySQL and MongoDB for robust, scalable data layers with clear data models |
-| 05 | **UI/UX Design** | Modern CSS, responsive layouts, and polished user experiences across all devices |
-| 06 | **RESTful APIs** | Robust REST APIs with authentication, security best practices, and clear documentation |
+I enjoy turning ideas into reliable software.
+
+My work spans **full-stack development**, **backend engineering**, **AI integration**, **mobile development**, and **enterprise software**. I like designing complete systems—from database architecture and APIs to intuitive user experiences—with a strong focus on scalability, maintainability, and clean code.
+
+Whether it's a management platform, an AI-powered application, or a modern web product, I enjoy building software that solves real problems.
 
 ---
 
-## 🚀 Featured Projects
+# 🚀 Currently Working On
 
-<table>
-<tr>
-<td width="50%">
+- 🤖 AI-powered applications
+- 🏢 Enterprise management systems
+- 🌐 Scalable MERN & .NET applications
+- 📱 Cross-platform mobile apps with React Native & Expo
+- ☁️ Cloud infrastructure, Docker & CI/CD
+- ⚙️ System design and backend architecture
 
-### 💰 [Budgetflow](https://github.com/Obsann/Budgetflow)
-Personal finance management app — track income & expenses with interactive charts and insightful budget reports.
+---
 
-`JavaScript` `PHP` `HTML` `CSS`
+# 🛠 Tech Stack
 
-**Highlights:**
-- Intuitive dashboard with data visualizations
-- Secure authentication system
-- Dynamic budget reporting
+## Languages
 
-</td>
-<td width="50%">
+<p align="center">
+<img src="https://skillicons.dev/icons?i=js,ts,java,cs,html,css" />
+</p>
 
-### 🔨 [Online Auction Platform](https://github.com/Obsann/Final-Online-Auction-Platform)
-Full-featured auction website — create listings, place bids, and manage sales in real time.
+## Frontend
 
-`TypeScript` `JavaScript` `CSS`
+<p align="center">
+<img src="https://skillicons.dev/icons?i=react,nextjs,vite,tailwind" />
+</p>
 
-**Highlights:**
-- Real-time bidding logic
-- User data integrity
-- Responsive UI components
+## Mobile
 
-</td>
-</tr>
-<tr>
-<td width="50%">
+<p align="center">
+<img src="https://skillicons.dev/icons?i=react,androidstudio" />
+</p>
 
-### 🏛️ [RMS Kebele Management](https://github.com/Obsann/RMS-final.git)
-Resource management system for local admin units — registering, updating, and tracking resources.
+<p align="center">
+<b>React Native • Expo • Android (Java)</b>
+</p>
 
-`TypeScript` `JavaScript` `CSS`
+## Backend
 
-**Highlights:**
-- Full frontend & backend architecture
-- Modular design patterns
-- Focus on user experience
+<p align="center">
+<img src="https://skillicons.dev/icons?i=nodejs,express,dotnet" />
+</p>
 
-</td>
-<td width="50%">
+## Database
 
-### ✈️ [Sojourn Travel Agency](https://github.com/Obsann/Sojourn-Travel-Agency)
-Digital platform for managing travel bookings and agency services.
+<p align="center">
+<img src="https://skillicons.dev/icons?i=mongodb,mysql" />
+</p>
 
-`PHP` `HTML`
+## Cloud & DevOps
 
-**Highlights:**
-- User-friendly booking workflows
-- Complex travel itinerary management
-- Backend booking logic
+<p align="center">
+<img src="https://skillicons.dev/icons?i=docker,githubactions,vercel" />
+</p>
 
-</td>
-</tr>
-<tr>
-<td width="50%">
+<p align="center">
+<b>Render • Cloudinary • MongoDB Atlas</b>
+</p>
 
-### 🚗 [Vehicle Rental System](https://github.com/Obsann/Vehicle-Rental-System)
-Backend service for vehicle rentals — managing inventory, customers, and rental transactions.
+## Developer Tools
 
-`Java`
+<p align="center">
+<img src="https://skillicons.dev/icons?i=git,github,postman,vscode" />
+</p>
 
-**Highlights:**
-- Database-driven backend
-- Clear data models
-- Transactional logic
+---
 
-</td>
-<td width="50%">
+# ⭐ Featured Projects
 
-### 🛒 [Ecommerce Platform](https://github.com/Obsann/Ecommerce)
-Responsive ecommerce prototype — browse products, add to cart, and checkout.
+| Project | Description |
+|---------|-------------|
+| **Resident Management System (RMS)** | Enterprise management platform featuring authentication, role-based authorization, resident registration, reporting, and administrative workflows. |
+| **Hamle Student Information System** | Student information platform with dedicated portals, academic management, attendance, and administrative features. |
+| **Online Auction Platform** | Full-stack marketplace supporting listings, bidding, secure authentication, and transaction management. |
+| **BudgetFlow** | Personal finance application with budgeting, expense tracking, dashboards, and financial insights. |
+| **MedSchedule** | Medical duty scheduling platform built to simplify staff planning and hospital operations. |
 
-`JavaScript` `HTML` `CSS`
+➡️ **Explore more projects:** https://github.com/Obsann?tab=repositories
 
-**Highlights:**
-- Engaging store layouts
-- Cart & checkout state management
-- Mobile-first compatibility
+---
 
-</td>
-</tr>
-</table>
+# 📈 GitHub Analytics
+
+<p align="center">
+
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=Obsann&show_icons=true&theme=tokyonight&hide_border=true"/>
+
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Obsann&layout=compact&theme=tokyonight&hide_border=true"/>
+
+</p>
+
+<p align="center">
+
+<img src="https://streak-stats.demolab.com?user=Obsann&theme=tokyonight&hide_border=true"/>
+
+</p>
+
+<p align="center">
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Obsann&theme=tokyo-night&hide_border=true"/>
+
+</p>
+
+---
+
+# 💡 What You'll Find Here
+
+This GitHub showcases projects focused on:
+
+- Full-stack web applications
+- AI-powered solutions
+- Enterprise software
+- Mobile applications
+- Backend architecture
+- RESTful APIs
+- Cloud-native deployments
+
+Every repository reflects a step in my journey toward building better software.
+
+---
+
+# Philosophy
+
+> *"The best software isn't the one with the most features—it's the one that solves the right problem well."*
+
+---
+
+# 🤝 Let's Connect
 
 <div align="center">
 
-### [📂 See All Repositories →](https://github.com/Obsann?tab=repositories)
+🌐 **Portfolio**  
+https://obsann.github.io/Obsann/
+
+📧 **Email**  
+obsanhabtamu0@gmail.com
+
+💼 **LinkedIn**  
+https://linkedin.com/in/YOUR-LINKEDIN
 
 </div>
 
 ---
 
-## 📊 GitHub Stats
-
 <div align="center">
 
-<br><br>
+### Building software with purpose.
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Obsann&layout=compact&theme=tokyonight&hide_border=true&bg_color=030303&title_color=6366f1&text_color=a1a1aa&langs_count=8" width="40%" />
+**Always learning. Always improving. Always building.**
 
-</div>
-
----
-
-## 💡 My Philosophy
-
-> *"I don't just write code. I build complete web solutions — from intuitive frontends to robust backends. Every project is an opportunity to solve real problems and deliver experiences users actually enjoy."*
-
----
-
-## 🤝 Let's Connect
-
-<div align="center">
-
-I'm always open to new opportunities, challenges, and collaborations.
-
-<br>
-
-| 📧 Email | 💻 GitHub | 🟢 Status |
-|----------|----------|-----------|
-| [obsanhabtamu0@gmail.com](mailto:obsanhabtamu0@gmail.com) | [github.com/Obsann](https://github.com/Obsann) | **Available for hire** |
-
-<br>
-
-*⏱️ Typically responds within 24 hours*
-
-<br>
-
----
-
-<sub>✨ This README is a living reflection of my journey as a developer — come back soon for new projects and ideas!</sub>
+⭐ Thanks for visiting!
 
 </div>
