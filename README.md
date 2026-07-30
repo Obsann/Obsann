@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hi, I'm Obsan Habtamu 👋
+# Hi, I'm Obsan Habtamu
 
 ### Software Engineer | AI • Web • Mobile • Enterprise Systems
 
