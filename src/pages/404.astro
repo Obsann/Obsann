@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+---
+
+<Base title="Page not found — Obsan Habtamu" description="This page does not exist.">
+  <section class="container nf">
+    <p class="eyebrow eyebrow--accent">404</p>
+    <h1 class="display nf__title">This page does not exist.</h1>
+    <p class="muted">The link may be out of date.</p>
+    <p><a class="button button--primary" href={url("/")}>Go to the home page</a></p>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    display: grid;
+    gap: 20px;
+    padding-block: clamp(80px, 14vw, 160px);
+  }
+
+  .nf__title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+</style>

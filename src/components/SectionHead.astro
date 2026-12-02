@@ -1,0 +1,27 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  title: string;
+  id?: string;
+}
+
+const { index, label, title, id } = Astro.props;
+---
+
+<header class="section-head reveal">
+  <p class="section-head__label eyebrow">
+    <span class="eyebrow--accent">//</span>{label}
+    <span class="section-head__index">{index}</span>
+  </p>
+  <div class="section-head__body">
+    <h2 class="section-head__title display" id={id}>{title}</h2>
+    {
+      Astro.slots.has("default") && (
+        <div class="section-head__intro">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</header>

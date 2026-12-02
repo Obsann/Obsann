@@ -1,0 +1,92 @@
+---
+import type { Step } from "../data/projects";
+
+interface Props {
+  title: string;
+  steps: Step[];
+  caption: string;
+}
+
+const { title, steps, caption } = Astro.props;
+---
+
+<figure class="pipeline">
+  <p class="eyebrow">Diagram · {title}</p>
+  <ol class="pipeline__steps">
+    {
+      steps.map((step, i) => (
+        <li class="pipeline__step">
+          <span class="pipeline__num" aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <span class="pipeline__name">{step.name}</span>
+          {step.note && <span class="pipeline__note">{step.note}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption class="pipeline__caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .pipeline {
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+  }
+
+  .pipeline__steps {
+    position: relative;
+    margin-top: 20px;
+  }
+
+  .pipeline__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 16px;
+    padding-bottom: 18px;
+  }
+
+  .pipeline__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 26px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--rule-strong);
+  }
+
+  .pipeline__num {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border: 1px solid var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--accent);
+    background: var(--surface);
+  }
+
+  .pipeline__name {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--text);
+    padding-top: 2px;
+  }
+
+  .pipeline__note {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .pipeline__caption {
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+    color: var(--subtle);
+  }
+</style>

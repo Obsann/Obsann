@@ -1,0 +1,153 @@
+---
+import MailLink from "./MailLink.astro";
+import { person } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <canvas class="footer__signal" data-signal aria-hidden="true"></canvas>
+  <div class="container footer__hud">
+    <div class="footer__top">
+      <p class="eyebrow"><span class="eyebrow--accent">//</span>Signal</p>
+      <p class="footer__status">
+        <span class="footer__dot" aria-hidden="true"></span>
+        Open to work
+      </p>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__contact">
+        <p class="footer__lede">For freelance work, roles, or a product that is hard to explain, email is the way in.</p>
+        <MailLink />
+      </div>
+      <div class="footer__side">
+        <ul class="footer__links">
+          <li><a href={person.github} rel="me">GitHub</a></li>
+          <li><a href={person.linkedin} rel="me">LinkedIn</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+        <p class="eyebrow footer__copy">© {year} {person.name}</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    border-top: 1px solid var(--rule);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .footer__signal {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .footer__hud {
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer__hud {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding-block: 48px 32px;
+  }
+
+  .footer__top,
+  .footer__status,
+  .footer__links {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer__top {
+    justify-content: space-between;
+  }
+
+  .footer__status {
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .footer__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--status);
+    box-shadow: 0 0 12px var(--status);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 40px;
+  }
+
+  .footer__contact {
+    display: grid;
+    gap: 14px;
+    max-width: 36rem;
+  }
+
+  .footer__lede {
+    max-width: 36ch;
+    color: var(--muted);
+  }
+
+  .footer__side {
+    display: grid;
+    justify-items: end;
+    gap: 12px;
+  }
+
+  .footer__links {
+    gap: 22px;
+  }
+
+  .footer__links a {
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .footer__links a:hover,
+  .footer__links a:focus-visible {
+    color: var(--accent);
+  }
+
+  .footer__copy {
+    color: var(--subtle);
+  }
+
+  @media (max-width: 760px) {
+    .footer__hud {
+      gap: 28px;
+    }
+
+    .footer__side {
+      justify-items: start;
+    }
+
+    .footer__links {
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+  }
+</style>

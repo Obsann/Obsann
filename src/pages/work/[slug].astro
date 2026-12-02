@@ -1,0 +1,700 @@
+---
+import Base from "../../layouts/Base.astro";
+import Media from "../../components/Media.astro";
+import Pipeline from "../../components/Pipeline.astro";
+import { projects, type Project } from "../../data/projects";
+import { findImage } from "../../lib/images";
+import { Image } from "astro:assets";
+import { url } from "../../lib/url";
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: projects[(i - 1 + projects.length) % projects.length],
+      next: projects[(i + 1) % projects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  prev: Project;
+  next: Project;
+}
+
+const { project, prev, next } = Astro.props;
+const s = project.study;
+const logo = project.logo ? findImage(project.logo.key) : undefined;
+
+const ownerLabel = { me: "My work", team: "Team", shared: "Shared" } as const;
+
+const sections = [
+  { id: "overview", label: "Overview", show: true },
+  { id: "problem", label: "Problem", show: !!s.problem },
+  { id: "purpose", label: "Purpose", show: !!s.purpose },
+  { id: "role", label: "My role", show: true },
+  { id: "features", label: "Key features", show: !!s.features },
+  { id: "stack", label: "Technical stack", show: !!s.stack },
+  { id: "architecture", label: "Architecture", show: !!s.diagram },
+  { id: "decisions", label: "Decisions and challenges", show: !!s.decisions },
+  { id: "screens", label: "Screens", show: s.gallery.length > 0 },
+  { id: "links", label: "Links", show: project.links.length > 0 },
+].filter((x) => x.show);
+---
+
+<Base title={`${project.title} — Obsan Habtamu`} description={project.summary} type="article">
+  <article>
+    <header class="cs-head">
+      <div class="container">
+        <nav class="crumbs hero-in" aria-label="Breadcrumb" style="--hero-delay: 0">
+          <a href={url("/#work")}>Work</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{project.name}</span>
+        </nav>
+
+        <div class="cs-head__grid">
+          <div class="cs-head__text">
+            <p class="eyebrow eyebrow--accent hero-in" style="--hero-delay: 1">{project.kind}</p>
+            <h1 class="cs-title display hero-in hero-in--up" style="--hero-delay: 2">{project.title}</h1>
+            <p class="lead cs-summary hero-in" style="--hero-delay: 3">{project.summary}</p>
+          </div>
+          {
+            logo && project.logo && (
+              <div class="cs-logo">
+                <Image src={logo} alt={project.logo.alt} widths={[160, 320]} sizes="160px" loading="eager" />
+              </div>
+            )
+          }
+        </div>
+
+        <dl class="facts hero-in" style="--hero-delay: 4">
+          {
+            project.facts.map((f) => (
+              <div class="facts__item">
+                <dt class="eyebrow">{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        {
+          project.links.length > 0 && (
+            <div class="cs-actions hero-in" style="--hero-delay: 5">
+              {project.links.map((l, i) => (
+                <a class:list={["button", i === 0 && "button--primary"]} href={l.href}>
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="container">
+      <div class:list={["cs-cover", "reveal", "reveal--scale", project.cover.ratio && "cs-cover--narrow"]}>
+        <span class="finder__corner finder__corner--tl" aria-hidden="true"></span>
+        <span class="finder__corner finder__corner--tr" aria-hidden="true"></span>
+        <span class="finder__corner finder__corner--bl" aria-hidden="true"></span>
+        <span class="finder__corner finder__corner--br" aria-hidden="true"></span>
+        <Media
+          imageKey={project.cover.key}
+          alt={project.cover.alt}
+          need={project.cover.need}
+          ratio={project.cover.ratio}
+          matte="light"
+          eager
+          widths={[640, 960, 1280, 1600, 2000]}
+          caption={project.cover.caption}
+        />
+      </div>
+    </div>
+
+    <div class="container cs-body">
+      <aside class="toc" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <ol>
+          {
+            sections.map((x) => (
+              <li>
+                <a href={`#${x.id}`}>{x.label}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+
+      <div class="cs-content">
+        {
+          s.notice && (
+            <p class="notice" role="note">
+              <span class="eyebrow eyebrow--accent">Status</span>
+              {s.notice}
+            </p>
+          )
+        }
+
+        <section class="cs-section reveal" id="overview">
+          <h2 class="cs-h2 display">Overview</h2>
+          <div class="prose">{s.overview.map((p) => <p>{p}</p>)}</div>
+        </section>
+
+        {
+          s.problem && (
+            <section class="cs-section reveal" id="problem">
+              <h2 class="cs-h2 display">Problem</h2>
+              <div class="prose">
+                {s.problem.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          s.purpose && (
+            <section class="cs-section reveal" id="purpose">
+              <h2 class="cs-h2 display">Purpose</h2>
+              <div class="prose">
+                {s.purpose.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <section class="cs-section reveal" id="role">
+          <h2 class="cs-h2 display">My role and contributions</h2>
+          <p class="prose">{s.role.summary}</p>
+          <div class:list={["split", !s.role.team && "split--single"]}>
+            <div>
+              <h3 class="eyebrow eyebrow--accent">What I built</h3>
+              <ul class="ticks">{s.role.mine.map((m) => <li>{m}</li>)}</ul>
+            </div>
+            {
+              s.role.team && (
+                <div>
+                  <h3 class="eyebrow">Built by teammates</h3>
+                  <ul class="ticks ticks--team">
+                    {s.role.team.map((m) => (
+                      <li>{m}</li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            }
+          </div>
+        </section>
+
+        {
+          s.features && (
+            <section class="cs-section reveal" id="features">
+              <h2 class="cs-h2 display">Key features</h2>
+              <dl class="features">
+                {s.features.map((f) => (
+                  <div class="features__row">
+                    <dt>
+                      {f.title}
+                      {f.owner && <span class:list={["owner", `owner--${f.owner}`]}>{ownerLabel[f.owner]}</span>}
+                    </dt>
+                    <dd>{f.body}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        {
+          s.stack && (
+            <section class="cs-section reveal" id="stack">
+              <h2 class="cs-h2 display">Technical stack</h2>
+              <dl class="stack">
+                {s.stack.map((g) => (
+                  <div class="stack__row">
+                    <dt class="eyebrow">{g.label}</dt>
+                    <dd>
+                      <ul class="tags">
+                        {g.items.map((i) => (
+                          <li class="tag">{i}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        {
+          s.diagram && (
+            <section class="cs-section reveal" id="architecture">
+              <h2 class="cs-h2 display">Architecture</h2>
+              <Pipeline title={s.diagram.title} steps={s.diagram.steps} caption={s.diagram.caption} />
+            </section>
+          )
+        }
+
+        {
+          s.decisions && (
+            <section class="cs-section reveal" id="decisions">
+              <h2 class="cs-h2 display">Decisions and challenges</h2>
+              <ol class="decisions">
+                {s.decisions.map((d, i) => (
+                  <li>
+                    <span class="decisions__num" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 class="decisions__title">{d.title}</h3>
+                      <p class="muted">{d.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        {
+          s.gallery.length > 0 && (
+            <section class="cs-section reveal" id="screens">
+              <h2 class="cs-h2 display">Screens</h2>
+              <div class="gallery">
+                {
+                  s.gallery.map((g) => (
+                    <Media
+                      imageKey={g.key}
+                      alt={g.alt}
+                      need={g.need}
+                      caption={g.caption ?? g.need}
+                      matte="light"
+                      widths={[480, 800, 1200]}
+                      sizes="(min-width: 1100px) 420px, (min-width: 700px) 45vw, 100vw"
+                    />
+                  ))
+                }
+              </div>
+            </section>
+          )
+        }
+
+        {
+          project.links.length > 0 && (
+            <section class="cs-section reveal" id="links">
+              <h2 class="cs-h2 display">Links</h2>
+              <ul class="link-list">
+                {project.links.map((l) => (
+                  <li>
+                    <a class="arrow-link" href={l.href}>
+                      {l.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    <nav class="container pager" aria-label="More case studies">
+      <a href={url(`/work/${prev.slug}/`)} class="pager__link">
+        <span class="eyebrow">Previous</span>
+        <span class="pager__title display">{prev.name}</span>
+      </a>
+      <a href={url(`/work/${next.slug}/`)} class="pager__link pager__link--next">
+        <span class="eyebrow">Next</span>
+        <span class="pager__title display">{next.name}</span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .cs-head {
+    padding-block: clamp(28px, 4vw, 48px) clamp(32px, 4vw, 48px);
+    background:
+      radial-gradient(ellipse 55% 50% at 100% 0%, rgba(255, 90, 31, 0.08), transparent 60%);
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+  }
+
+  .crumbs span {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cs-head__grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 32px;
+    margin-top: clamp(20px, 4vw, 40px);
+  }
+
+  .cs-title {
+    margin-top: 16px;
+    max-width: 16ch;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    text-wrap: balance;
+  }
+
+  .cs-summary {
+    margin-top: 24px;
+    max-width: 56ch;
+    color: var(--muted);
+  }
+
+  .cs-logo {
+    flex: none;
+    width: clamp(96px, 12vw, 160px);
+    padding: 12px;
+    background: var(--matte-light);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(24px, 4vw, 36px);
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts__item {
+    padding: 16px 16px 16px 0;
+  }
+
+  .facts__item dd {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 760px) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cs-logo {
+      display: none;
+    }
+  }
+
+  .cs-cover {
+    position: relative;
+    padding: 18px;
+  }
+
+  .cs-cover--narrow {
+    max-width: 476px;
+  }
+
+  .finder__corner {
+    position: absolute;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .finder__corner--tl {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+  }
+
+  .finder__corner--tr {
+    top: 0;
+    right: 0;
+    border-width: 1px 1px 0 0;
+  }
+
+  .finder__corner--bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 1px 1px;
+  }
+
+  .finder__corner--br {
+    right: 0;
+    bottom: 0;
+    border-width: 0 1px 1px 0;
+  }
+
+  .cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .cs-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    padding-block: clamp(36px, 5vw, 64px);
+  }
+
+  .toc {
+    grid-column: 1 / span 3;
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+    align-self: start;
+  }
+
+  .toc ol {
+    margin-top: 12px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .toc a {
+    display: block;
+    padding: 6px 0 6px 16px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--text);
+  }
+
+  .cs-content {
+    grid-column: 4 / span 9;
+    min-width: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .toc {
+      display: none;
+    }
+
+    .cs-content {
+      grid-column: 1 / span 12;
+    }
+  }
+
+  .notice {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 32px;
+    padding: 16px 18px;
+    border-left: 2px solid var(--accent);
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  .cs-section + .cs-section {
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  .cs-h2 {
+    margin-bottom: 18px;
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .split--single {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 760px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ticks {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .ticks li {
+    position: relative;
+    padding: 0 0 12px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ticks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .ticks--team li {
+    color: var(--muted);
+  }
+
+  .ticks--team li::before {
+    background: var(--subtle);
+  }
+
+  .features__row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 24px;
+    padding-block: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .features__row dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2vw, 1.85rem);
+    font-weight: 900;
+    letter-spacing: -0.005em;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .features__row dd {
+    color: var(--muted);
+  }
+
+  .owner {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 3px 6px;
+    border: 1px solid var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--subtle);
+    vertical-align: 2px;
+  }
+
+  .owner--me {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @media (max-width: 760px) {
+    .features__row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  .stack__row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+    padding-block: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .stack__row dt {
+    padding-top: 6px;
+  }
+
+  @media (max-width: 560px) {
+    .stack__row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+
+  .decisions {
+    display: grid;
+  }
+
+  .decisions li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 8px;
+    padding-block: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .decisions__num {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+
+  .decisions__title {
+    margin-bottom: 6px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.005em;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 32px 48px;
+    text-decoration: none;
+  }
+
+  .pager__link--next {
+    align-items: flex-end;
+    text-align: right;
+    border-left: 1px solid var(--rule);
+  }
+
+  .pager__title {
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  }
+</style>

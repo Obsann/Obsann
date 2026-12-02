@@ -1,0 +1,128 @@
+---
+import Media from "./Media.astro";
+import type { Project } from "../data/projects";
+import { url } from "../lib/url";
+
+interface Props {
+  project: Project;
+  number: string;
+}
+
+const { project, number } = Astro.props;
+const href = url(`/work/${project.slug}/`);
+---
+
+<article class="row reveal">
+  <div class="row__text">
+    <p class="eyebrow"><span class="eyebrow--accent row__num">{number}</span>&nbsp;&nbsp;{project.kind}</p>
+    <h3 class="row__title display">
+      <a href={href} class="row__link">{project.title}</a>
+    </h3>
+    <p class="row__summary">{project.summary}</p>
+    <p class="row__role"><span class="eyebrow">Role</span> {project.role}</p>
+    <ul class="tags" aria-label="Technologies">
+      {project.tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+    <span class="arrow-link row__cta" aria-hidden="true">Read the case study <span aria-hidden="true">→</span></span>
+  </div>
+  <div class="row__media">
+    <Media
+      imageKey={project.cover.key}
+      alt={project.cover.alt}
+      need={project.cover.need}
+      ratio={project.cover.ratio}
+      matte="light"
+      sizes="(min-width: 1248px) 660px, (min-width: 900px) 55vw, 100vw"
+      widths={[480, 720, 1000, 1320]}
+      caption={project.cover.caption}
+    />
+  </div>
+</article>
+
+<style>
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    padding-block: clamp(28px, 4vw, 44px);
+    border-top: 1px solid var(--rule);
+  }
+
+  .row:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .row__text {
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .row__media {
+    grid-column: 7 / span 6;
+  }
+
+  .row__title {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    text-wrap: balance;
+  }
+
+  .row__link {
+    text-decoration: none;
+  }
+
+  .row__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .row__summary {
+    color: var(--muted);
+  }
+
+  .row__role {
+    font-size: 0.9375rem;
+  }
+
+  .row__role .eyebrow {
+    margin-right: 8px;
+  }
+
+  .row__cta {
+    margin-top: 4px;
+  }
+
+  .row:hover .row__link {
+    color: var(--accent);
+  }
+
+  .row:hover .row__cta span[aria-hidden] {
+    transform: translateX(3px);
+  }
+
+  .row:focus-within {
+    outline: none;
+  }
+
+  .row__link:focus-visible {
+    outline: none;
+  }
+
+  .row__link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .row {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 24px;
+    }
+  }
+</style>

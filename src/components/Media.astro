@@ -1,0 +1,143 @@
+---
+import { Image } from "astro:assets";
+import { findImage, imagePathHint } from "../lib/images";
+
+interface Props {
+  imageKey: string;
+  alt: string;
+  need: string;
+  ratio?: string;
+  fit?: "contain" | "cover";
+  matte?: "dark" | "light";
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  caption?: string;
+  compact?: boolean;
+}
+
+const {
+  imageKey,
+  alt,
+  need,
+  ratio = "16 / 10",
+  fit = "contain",
+  matte = "dark",
+  widths = [480, 800, 1200, 1600],
+  sizes = "(min-width: 1248px) 1200px, 100vw",
+  eager = false,
+  caption,
+  compact = false,
+} = Astro.props;
+
+const image = findImage(imageKey);
+const usable = image ? widths.filter((w) => w <= image.width) : [];
+const finalWidths = image ? (usable.length ? usable : [image.width]) : [];
+---
+
+<figure class="media">
+  <div class:list={["media__frame", `media__frame--${matte}`]} style={`aspect-ratio: ${ratio}`}>
+    {
+      image ? (
+        <Image
+          src={image}
+          alt={alt}
+          widths={finalWidths}
+          sizes={sizes}
+          loading={eager ? "eager" : "lazy"}
+          fetchpriority={eager ? "high" : "auto"}
+          class:list={["media__img", `media__img--${fit}`]}
+        />
+      ) : (
+        <div class:list={["placeholder", compact && "placeholder--compact"]} role="img" aria-label={`Image not yet added: ${need}`}>
+          <span class="placeholder__label">Image needed</span>
+          <span class="placeholder__need">{need}</span>
+          {!compact && <code class="placeholder__path">{imagePathHint(imageKey)}</code>}
+        </div>
+      )
+    }
+  </div>
+  {caption && <figcaption class="media__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .media {
+    width: 100%;
+  }
+
+  .media__frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+  }
+
+  .media__frame--dark {
+    background: var(--surface-2);
+  }
+
+  .media__frame--light {
+    background: var(--matte-light);
+  }
+
+  .media__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .media__img--contain {
+    object-fit: contain;
+  }
+
+  .media__img--cover {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: clamp(14px, 3vw, 28px);
+    background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(255, 255, 255, 0.025) 12px 13px);
+    border: 1px dashed var(--rule-strong);
+  }
+
+  .placeholder--compact {
+    padding: 14px;
+  }
+
+  .placeholder__label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .placeholder__need {
+    max-width: 40ch;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .placeholder--compact .placeholder__need {
+    font-size: 0.8125rem;
+  }
+
+  .placeholder__path {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--subtle);
+    word-break: break-all;
+  }
+
+  .media__caption {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    color: var(--subtle);
+  }
+</style>
