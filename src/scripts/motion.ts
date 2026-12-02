@@ -192,6 +192,7 @@ function mountTunnel() {
       shot.style.opacity = String(opacity);
       shot.style.transform = `scale(${scale})`;
       shot.style.visibility = opacity > 0.01 ? "visible" : "hidden";
+      shot.style.pointerEvents = opacity > 0.5 ? "auto" : "none";
     });
 
     ticks.forEach((tick, i) => tick.classList.toggle("is-on", i === handoff));
@@ -218,70 +219,6 @@ function updateHeroMeter() {
   hero.style.setProperty("--hero-p", (0.16 + progress * 0.56).toFixed(3));
 }
 
-function bindMailLinks() {
-  const links = document.querySelectorAll<HTMLAnchorElement>("[data-u][data-h]");
-  for (const link of links) {
-    const address = () => {
-      const user = (link.dataset.u ?? "").split("").reverse().join("");
-      const host = (link.dataset.h ?? "").split("").reverse().join("");
-      return `${user}@${host}`;
-    };
-    const arm = () => {
-      link.href = `mailto:${address()}`;
-    };
-    link.addEventListener("pointerdown", arm);
-    link.addEventListener("focus", arm);
-    link.addEventListener("click", (event) => {
-      if (link.href.startsWith("mailto:")) return;
-      event.preventDefault();
-      arm();
-      window.location.href = link.href;
-    });
-  }
-}
-
-function signalField() {
-  const canvas = document.querySelector<HTMLCanvasElement>("[data-signal]");
-  if (!canvas || reduce.matches) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const draw = (time: number) => {
-    requestAnimationFrame(draw);
-    const parent = canvas.parentElement;
-    if (!parent || document.hidden) return;
-    const rect = parent.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > window.innerHeight + 80) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = parent.clientWidth;
-    const height = parent.clientHeight;
-    const nextW = Math.max(1, Math.floor(width * dpr));
-    const nextH = Math.max(1, Math.floor(height * dpr));
-    if (canvas.width !== nextW || canvas.height !== nextH) {
-      canvas.width = nextW;
-      canvas.height = nextH;
-    }
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, width, height);
-    const t = time / 1000;
-
-    ctx.beginPath();
-    ctx.strokeStyle = "rgba(255, 90, 31, 0.45)";
-    ctx.lineWidth = 1;
-    const base = height * 0.5;
-    for (let x = 0; x <= width; x += 12) {
-      const y = base + Math.sin(x * 0.008 + t * 0.5) * 10;
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  };
-
-  requestAnimationFrame(draw);
-}
-
 function onScroll() {
   setProgress();
   setNavScrolled();
@@ -292,8 +229,6 @@ function init() {
   document.documentElement.classList.add("js-ready");
   onScroll();
   revealOnScroll();
-  bindMailLinks();
-  signalField();
   mountTunnel();
 
   let ticking = false;

@@ -1,5 +1,4 @@
 ---
-import MailLink from "./MailLink.astro";
 import { nav, person } from "../data/site";
 import { url } from "../lib/url";
 ---
@@ -32,7 +31,7 @@ import { url } from "../lib/url";
       </ul>
       <div class="nav__drawer-foot">
         <p class="eyebrow"><span class="eyebrow--accent">//</span>Start a project</p>
-        <MailLink class="nav__mail" />
+        <a class="nav__mail" href={`mailto:${person.email}`}>{person.email}</a>
       </div>
     </nav>
   </div>

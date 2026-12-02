@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import MailLink from "../components/MailLink.astro";
 import Media from "../components/Media.astro";
 import SectionHead from "../components/SectionHead.astro";
 import ProjectRow from "../components/ProjectRow.astro";
@@ -142,7 +141,7 @@ const lastName = restName.join(" ");
         <div class="tunnel__still">
           {
             projects.map((project) => (
-              <div class="tunnel__shot" data-tunnel-shot>
+              <a class="tunnel__shot" data-tunnel-shot href={url(`/work/${project.slug}/`)} tabindex="-1" aria-hidden="true">
                 <Media
                   imageKey={project.cover.key}
                   alt=""
@@ -153,7 +152,7 @@ const lastName = restName.join(" ");
                   widths={[480, 800, 1200]}
                   sizes="(min-width: 800px) 46vw, 92vw"
                 />
-              </div>
+              </a>
             ))
           }
         </div>
@@ -296,14 +295,38 @@ const lastName = restName.join(" ");
 
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="container">
-      <SectionHead index="06" label="Contact" title="Get in touch" id="contact-title">
-        <p>For freelance work, roles, or collaborating on a product, email is the most reliable way to reach me.</p>
-      </SectionHead>
       <div class="contact__body reveal">
-        <MailLink />
-        <ul class="contact__links">
-          <li><a class="arrow-link" href={person.github} rel="me">GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a class="arrow-link" href={person.linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <div class="contact__intro">
+          <p class="eyebrow">
+            <span class="eyebrow--accent">//</span>Contact<span class="section-head__index">06</span>
+          </p>
+          <h2 class="section-head__title display" id="contact-title">Get in touch</h2>
+          <p class="contact__lede">
+            For freelance work, roles, or collaborating on a product, email is the most reliable way to reach me.
+          </p>
+        </div>
+        <ul class="contact__card">
+          <li>
+            <a class="contact__row" href={`mailto:${person.email}`}>
+              <span class="contact__label eyebrow">Email</span>
+              <span class="contact__value">{person.email}</span>
+              <span class="contact__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact__row" href={person.github} rel="me">
+              <span class="contact__label eyebrow">GitHub</span>
+              <span class="contact__value">{person.github.replace(/^https?:\/\/(www\.)?/, "")}</span>
+              <span class="contact__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact__row" href={person.linkedin} rel="me">
+              <span class="contact__label eyebrow">LinkedIn</span>
+              <span class="contact__value">{person.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>
+              <span class="contact__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
         </ul>
       </div>
     </div>
@@ -637,6 +660,22 @@ const lastName = restName.join(" ");
 
   .tunnel__name a {
     text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .tunnel__name a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .tunnel__slide .arrow-link {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tunnel__slide:hover .tunnel__name a {
+    color: var(--accent);
   }
 
   .tunnel__summary {
@@ -661,7 +700,16 @@ const lastName = restName.join(" ");
   .tunnel__shot {
     position: absolute;
     inset: 0;
+    display: block;
     opacity: 0;
+  }
+
+  .tunnel__shot :global(.media__frame) {
+    transition: border-color 200ms ease;
+  }
+
+  .tunnel__shot:hover :global(.media__frame) {
+    border-color: var(--accent);
   }
 
   .tunnel__shot:first-child {
@@ -1029,15 +1077,95 @@ const lastName = restName.join(" ");
   }
 
   .contact__body {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 24px;
   }
 
-  .contact__links {
-    display: flex;
-    gap: 24px;
+  .contact__body {
+    align-items: start;
+  }
+
+  .contact__intro {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: 16px;
+  }
+
+  .contact__intro .eyebrow--accent {
+    margin-right: 0.7em;
+  }
+
+  .contact__lede {
+    max-width: 34ch;
+    color: var(--muted);
+  }
+
+  .contact__card {
+    grid-column: 7 / span 6;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+  }
+
+  .contact__card li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact__row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 24px;
+    text-decoration: none;
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .contact__row:hover,
+  .contact__row:focus-visible {
+    background: var(--surface-2);
+    color: inherit;
+  }
+
+  .contact__value {
+    font-size: clamp(1.0625rem, 1.8vw, 1.375rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__arrow {
+    color: var(--accent);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .contact__row:hover .contact__arrow,
+  .contact__row:focus-visible .contact__arrow {
+    transform: translateX(4px);
+  }
+
+  .contact__row:hover .contact__value,
+  .contact__row:focus-visible .contact__value {
+    color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .contact__intro,
+    .contact__card {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 760px) {
+
+    .contact__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 12px;
+      padding: 18px;
+    }
+
+    .contact__label {
+      grid-column: 1 / -1;
+    }
   }
 </style>

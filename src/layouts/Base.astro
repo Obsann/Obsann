@@ -22,6 +22,7 @@ const jsonLd = {
   name: person.name,
   jobTitle: person.role,
   url: new URL(url("/"), Astro.site).href,
+  email: `mailto:${person.email}`,
   sameAs: [person.github, person.linkedin],
   alumniOf: { "@type": "CollegeOrUniversity", name: "Jimma University" },
 };
