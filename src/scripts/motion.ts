@@ -219,10 +219,26 @@ function updateHeroMeter() {
   hero.style.setProperty("--hero-p", (0.16 + progress * 0.56).toFixed(3));
 }
 
+const touch = window.matchMedia("(hover: none)");
+
+function updateLiveRows() {
+  const rows = document.querySelectorAll<HTMLElement>("[data-live]");
+  if (!touch.matches) {
+    rows.forEach((row) => row.classList.remove("is-live"));
+    return;
+  }
+  const line = window.innerHeight * 0.5;
+  rows.forEach((row) => {
+    const rect = row.getBoundingClientRect();
+    row.classList.toggle("is-live", rect.top <= line && rect.bottom > line);
+  });
+}
+
 function onScroll() {
   setProgress();
   setNavScrolled();
   updateHeroMeter();
+  updateLiveRows();
 }
 
 function init() {

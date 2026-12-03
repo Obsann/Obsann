@@ -197,7 +197,7 @@ const lastName = restName.join(" ");
       <ol class="timeline">
         {
           experience.map((item) => (
-            <li class:list={["entry", "reveal", item.photo && "entry--photo"]}>
+            <li class:list={["entry", "reveal", item.photo && "entry--photo"]} data-live>
               <div class="entry__head">
                 <h3 class="entry__org">{item.org}</h3>
                 <p class="entry__role">{item.role}</p>
@@ -245,7 +245,7 @@ const lastName = restName.join(" ");
       <dl class="skills">
         {
           expertise.map((group) => (
-            <div class="skills__row power reveal" tabindex="0">
+            <div class="skills__row power reveal" tabindex="0" data-live>
               <dt class="skills__label">{group.label}</dt>
               <dd class="skills__items">
                 <p class="skills__state eyebrow">Active</p>
@@ -356,7 +356,10 @@ const lastName = restName.join(" ");
     width: min(46vw, 520px);
     translate: -50% 0;
     pointer-events: none;
-    mask-image: linear-gradient(to top, transparent 0%, #000 16%, #000 72%, transparent 100%);
+    mask-image:
+      linear-gradient(to top, transparent 0%, #000 16%, #000 72%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-composite: intersect;
   }
 
   .hero__portrait :global(.media__frame) {
@@ -538,23 +541,55 @@ const lastName = restName.join(" ");
     }
 
     .hero__portrait {
-      width: min(78vw, 340px);
+      bottom: 15%;
+      width: min(84vw, 360px, 44vh);
+    }
+
+    .hero__fade {
+      height: 60%;
+      background: linear-gradient(to top, var(--bg) 34%, rgba(7, 8, 10, 0.72) 62%, transparent);
     }
 
     .hero__hud {
-      width: 90%;
-      padding: 18px 16px 22px;
+      width: calc(100% - 2 * var(--gutter));
+      padding: 16px 16px 20px;
     }
 
     .hero__bottom {
       flex-direction: column;
-      align-items: flex-start;
-      gap: 22px;
-      padding-top: 28vh;
+      align-items: stretch;
+      gap: 18px;
+      padding-top: 0;
+    }
+
+    .hero__intro {
+      max-width: none;
+      opacity: 0.88;
     }
 
     .hero__meter {
       width: 100%;
+    }
+
+    .hero__actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero__actions .button {
+      justify-content: center;
+      padding-inline: 10px;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 800px) and (max-height: 720px) {
+    .hero__portrait {
+      width: min(70vw, 36vh);
+    }
+
+    .hero__intro {
+      font-size: 0.875rem;
     }
   }
 
@@ -757,30 +792,72 @@ const lastName = restName.join(" ");
 
   @media (max-width: 800px) {
     .tunnel__veil {
-      background: linear-gradient(to top, rgba(7, 8, 10, 0.2) 0%, rgba(7, 8, 10, 0.88) 46%, rgba(7, 8, 10, 0.96) 100%);
-    }
-
-    .tunnel__slides {
-      width: calc(100% - 2 * var(--gutter));
-      height: 220px;
-      bottom: 40%;
-    }
-
-    .tunnel__still {
-      left: var(--gutter);
-      right: var(--gutter);
-      top: auto;
-      bottom: 18px;
-      width: auto;
-      aspect-ratio: 16 / 10;
-      translate: 0 0;
+      background: linear-gradient(to bottom, rgba(7, 8, 10, 0.1) 0%, rgba(7, 8, 10, 0.25) 40%, rgba(7, 8, 10, 0.9) 58%, rgba(7, 8, 10, 0.97) 100%);
     }
 
     .tunnel__index {
-      font-size: 4.5rem;
+      top: 14px;
+      font-size: 3.5rem;
+      -webkit-text-stroke-width: 1px;
+    }
+
+    .tunnel__still {
+      top: 84px;
+      right: var(--gutter);
+      left: var(--gutter);
+      width: auto;
+      translate: 0 0;
+    }
+
+    .tunnel__slides {
+      top: auto;
+      bottom: 24px;
+      width: calc(100% - 2 * var(--gutter));
+      height: auto;
+    }
+
+    .tunnel__slide {
+      inset: auto 0 0 0;
+      gap: 10px;
+    }
+
+    .tunnel__name {
+      font-size: clamp(2.5rem, 12vw, 3.25rem);
+    }
+
+    .tunnel__summary {
+      font-size: 0.9375rem;
     }
 
     .tunnel__ticks {
+      top: 36px;
+      right: var(--gutter);
+      flex-direction: row;
+      gap: 6px;
+      translate: 0 0;
+    }
+
+    .tunnel__ticks span {
+      width: 18px;
+      transform-origin: center;
+    }
+  }
+
+  @media (max-width: 800px) and (max-height: 700px) {
+    .tunnel__still {
+      top: 76px;
+      left: 18%;
+      right: 18%;
+    }
+
+    .tunnel__summary {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tunnel__role {
       display: none;
     }
   }
@@ -835,8 +912,7 @@ const lastName = restName.join(" ");
 
     .about__facts {
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      padding-top: 24px;
-      border-top: 1px solid var(--rule);
+      padding-top: 8px;
     }
   }
 
@@ -885,11 +961,31 @@ const lastName = restName.join(" ");
   }
 
   .entry {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 24px;
     padding-block: 24px;
     border-top: 1px solid var(--rule);
+  }
+
+  .entry::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .entry:hover::before,
+  .entry.is-live::before {
+    transform: scaleX(1);
   }
 
   .entry:last-child {
@@ -979,18 +1075,30 @@ const lastName = restName.join(" ");
   }
 
   .skills:has(.power:hover) .skills__label,
-  .skills:has(.power:focus-within) .skills__label {
+  .skills:has(.power:focus-within) .skills__label,
+  .skills:has(.power.is-live) .skills__label {
     color: rgba(237, 237, 240, 0.34);
   }
 
   .skills .power:hover .skills__label,
-  .skills .power:focus-within .skills__label {
+  .skills .power:focus-within .skills__label,
+  .skills .power.is-live .skills__label {
     color: var(--text);
   }
 
   .skills .power:hover,
-  .skills .power:focus-within {
+  .skills .power:focus-within,
+  .skills .power.is-live {
     background: linear-gradient(90deg, transparent, rgba(255, 90, 31, 0.07) 42%, transparent);
+  }
+
+  .skills__label {
+    transition: color 320ms var(--ease-out);
+  }
+
+  .skills .power.is-live .tag {
+    border-color: rgba(255, 90, 31, 0.45);
+    color: var(--text);
   }
 
   .skills__state {
@@ -1028,13 +1136,20 @@ const lastName = restName.join(" ");
   }
 
   .skills .power:hover .skills__state,
-  .skills .power:focus-within .skills__state {
+  .skills .power:focus-within .skills__state,
+  .skills .power.is-live .skills__state {
     opacity: 1;
   }
 
   @media (max-width: 760px) {
     .skills__row {
       display: block;
+      padding-inline: 4px;
+    }
+
+    .skills__state {
+      top: 22px;
+      right: 4px;
     }
 
     .skills__label {

@@ -178,6 +178,7 @@ import { url } from "../lib/url";
 
   .nav__bars {
     position: relative;
+    transition: background-color 200ms ease;
   }
 
   .nav__bars::before,
@@ -185,6 +186,9 @@ import { url } from "../lib/url";
     content: "";
     position: absolute;
     left: 0;
+    transition:
+      top 260ms var(--ease-out),
+      rotate 260ms var(--ease-out);
   }
 
   .nav__bars::before {
@@ -195,40 +199,114 @@ import { url } from "../lib/url";
     top: 5px;
   }
 
+  .nav__toggle[aria-expanded="true"] .nav__bars {
+    background: transparent;
+  }
+
+  .nav__toggle[aria-expanded="true"] .nav__bars::before {
+    top: 0;
+    rotate: 45deg;
+  }
+
+  .nav__toggle[aria-expanded="true"] .nav__bars::after {
+    top: 0;
+    rotate: -45deg;
+  }
+
   @media (max-width: 760px) {
+    :global(body.nav-open) {
+      overflow: hidden;
+    }
+
     :global(.nav-ready) .nav__menu {
-      position: absolute;
+      position: fixed;
       top: var(--nav-h);
-      left: 0;
       right: 0;
-      display: none;
-      max-height: calc(100svh - var(--nav-h));
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - var(--nav-h));
+      height: calc(100dvh - var(--nav-h));
       overflow: auto;
-      padding: 8px var(--gutter) 28px;
-      background: rgba(7, 8, 10, 0.96);
-      border-bottom: 1px solid var(--rule);
+      padding: 20px var(--gutter) 32px;
+      background:
+        radial-gradient(120% 60% at 100% 100%, rgba(255, 90, 31, 0.12), transparent 60%),
+        var(--bg);
+      visibility: hidden;
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transition:
+        clip-path 520ms var(--ease-out),
+        opacity 300ms ease,
+        visibility 0s linear 520ms;
     }
 
     :global(.nav-ready) .nav__menu.is-open {
-      display: block;
+      visibility: visible;
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      transition:
+        clip-path 520ms var(--ease-out),
+        opacity 200ms ease;
     }
 
     :global(.nav-ready) .nav__list {
       flex-direction: column;
       align-items: stretch;
-      gap: 6px;
+      gap: 0;
+      counter-reset: nav;
     }
+
+    :global(.nav-ready) .nav__list li {
+      border-bottom: 1px solid var(--rule);
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 400ms var(--ease-out),
+        transform 500ms var(--ease-out);
+    }
+
+    :global(.nav-ready) .nav__menu.is-open .nav__list li {
+      opacity: 1;
+      transform: none;
+    }
+
+    :global(.nav-ready) .nav__menu.is-open .nav__list li:nth-child(1) { transition-delay: 80ms; }
+    :global(.nav-ready) .nav__menu.is-open .nav__list li:nth-child(2) { transition-delay: 130ms; }
+    :global(.nav-ready) .nav__menu.is-open .nav__list li:nth-child(3) { transition-delay: 180ms; }
+    :global(.nav-ready) .nav__menu.is-open .nav__list li:nth-child(4) { transition-delay: 230ms; }
+    :global(.nav-ready) .nav__menu.is-open .nav__list li:nth-child(5) { transition-delay: 280ms; }
 
     :global(.nav-ready) .nav__link,
     :global(.nav-ready) .nav__cta {
-      min-height: 52px;
-      padding: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      min-height: 64px;
+      padding: 14px 0 10px;
       font-family: var(--font-display);
-      font-size: clamp(2rem, 9vw, 2.5rem);
+      font-size: clamp(2.25rem, 11vw, 3rem);
       font-weight: 900;
       letter-spacing: 0;
       line-height: 0.9;
       color: var(--text);
+    }
+
+    :global(.nav-ready) .nav__link::before,
+    :global(.nav-ready) .nav__cta::before {
+      counter-increment: nav;
+      content: counter(nav, decimal-leading-zero);
+      min-width: 1.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--subtle);
+    }
+
+    :global(.nav-ready) .nav__link:active,
+    :global(.nav-ready) .nav__link:hover {
+      color: var(--accent);
     }
 
     :global(.nav-ready) .nav__cta {
@@ -238,9 +316,15 @@ import { url } from "../lib/url";
     :global(.nav-ready) .nav__drawer-foot {
       display: grid;
       gap: 10px;
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid var(--rule);
+      margin-top: auto;
+      padding-top: 28px;
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    :global(.nav-ready) .nav__menu.is-open .nav__drawer-foot {
+      opacity: 1;
+      transition-delay: 340ms;
     }
 
     :global(.nav-ready) .nav__mail {
